@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Моя дорогая Арина</title>
+
+    <!-- Tailwind (to match your TSX classnames/layout exactly) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              background: "hsl(var(--background) / <alpha-value>)",
+              primary: "hsl(var(--primary) / <alpha-value>)",
+              accent: "hsl(var(--accent) / <alpha-value>)",
+              "rose-light": "hsl(var(--rose-light) / <alpha-value>)",
+              "muted-foreground": "hsl(var(--muted-foreground) / <alpha-value>)",
+            },
+            fontFamily: {
+              display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+              body: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body class="bg-background font-body text-[hsl(var(--foreground))]">
+    <!-- Hidden icon templates (exact Lucide paths, offline-friendly) -->
+    <template id="tpl-heart">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="currentColor"
+        stroke-width="0"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+        />
+      </svg>
+    </template>
+
+    <div class="min-h-screen bg-background relative overflow-x-hidden">
+      <!-- FloatingHearts -->
+      <div id="floating-hearts" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+      <!-- Hero Section -->
+      <header
+        class="min-h-screen flex flex-col items-center justify-center px-4 relative"
+        data-enter="fade"
+      >
+        <!-- Decorative gradient orbs -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-rose-light/20 rounded-full blur-3xl" aria-hidden="true"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-accent/10 rounded-full blur-3xl" aria-hidden="true"></div>
+
+        <div class="text-center z-10" data-enter="drop">
+          <div class="mb-6" data-sway>
+            <div class="w-16 h-16 md:w-20 md:h-20 text-primary mx-auto animate-pulse-soft">
+              <!-- Heart -->
+              <svg
+                class="w-full h-full"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-primary mb-4">
+            <span class="romantic-gradient-text">Моя дорогая Арина</span>
+          </h1>
+
+          <p
+            class="font-body text-xl md:text-2xl text-muted-foreground italic max-w-lg mx-auto"
+            data-enter="fade-delayed"
+          >
+            Слова из глубины моего сердца, написанные любовью, которая не знает конца
+          </p>
+        </div>
+
+        <div class="absolute bottom-10 flex flex-col items-center" data-enter="fade-late">
+          <span class="text-muted-foreground text-sm mb-2">Прокрути ниже</span>
+          <div
+            class="w-6 h-10 border-2 border-primary/30 rounded-full flex justify-center pt-2"
+            aria-hidden="true"
+          >
+            <div class="w-1.5 h-3 bg-primary/50 rounded-full animate-scroll-dot"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="px-4 py-16 md:py-24 relative z-10">
+        <!-- Love Letter Section (LetterSection) -->
+        <section class="max-w-4xl mx-auto" data-reveal>
+          <div class="letter-section-head">
+            <div class="letter-section-icon text-primary" aria-hidden="true">
+              <div class="w-7 h-7">
+                <!-- Heart icon (Lucide path) -->
+                <svg
+                  class="w-full h-full"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="0"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                  />
+                </svg>
+              </div>
+            </div>
+            <h2 class="letter-section-title">Любовное письмо</h2>
+          </div>
+
+          <div class="letter-surface">
+            <div class="letter-text space-y-6">
+              <p>
+                <span
+                  class="typewriter text-2xl font-display text-primary"
+                  data-typewriter-text="Моя любимая Арина,"
+                  data-typewriter-delay="500"
+                ></span>
+              </p>
+
+              <div class="space-y-6" data-reveal-group>
+                <p>
+                  В огромном полотне бытия, где бесчисленные души странствуют в поисках смысла, я
+                  нашёл в тебе самую суть того, что поэты веками пытались удержать словами. Ты — не
+                  просто присутствие в моей жизни; ты — сияющая нить, проходящая через каждый миг и
+                  превращающая обычное в необыкновенное.
+                </p>
+
+                <p>
+                  Когда я думаю о той счастливой случайности, что свела наши пути, меня переполняет
+                  глубокая благодарность. Вселенная в своей бесконечной мудрости словно сговорилась,
+                  чтобы создать именно те обстоятельства, при которых наши сердца смогли узнать друг
+                  друга. Это узнавание выше внешнего — это глубокое, звучащее в унисон знание,
+                  отдающееся эхом в самых тайных комнатах моей души.
+                </p>
+
+                <p>
+                  Твоё присутствие озаряет мой мир так, что словам трудно это вместить. Нежный ритм
+                  твоего смеха — симфония прекраснее любой, что писали мастера. Тепло твоей улыбки
+                  способно рассеять самые тёмные тени, которые порой ложатся на мой горизонт. В твоих
+                  глазах я вижу отражение не только того, кто я есть, но и того, кем хочу стать —
+                  лучше, достойнее той любви, которую ты так щедро даришь.
+                </p>
+
+                <p>
+                  Каждый миг рядом с тобой — сокровище, которое я храню у сердца. Наши разговоры — от
+                  самого глубокого до мило-бытового — это нити в прекрасной ткани нашей общей истории.
+                  Я снова и снова восхищаюсь твоим умом, твоей добротой и той лёгкой грацией, с
+                  которой ты проходишь через сложность жизни.
+                </p>
+
+                <p>
+                  Знай: моя любовь к тебе не зависит от обстоятельств и условий. Это постоянное,
+                  ровное пламя, горящее верностью. Сквозь неизбежные времена жизни — весны обновления
+                  и зимы испытаний — моя преданность тебе остаётся абсолютной. Ты — мой якорь в бурном
+                  море, моя путеводная звезда в самые тёмные ночи.
+                </p>
+              </div>
+
+              <div class="pt-8 flex flex-col items-end" data-reveal>
+                <p class="italic text-muted-foreground mb-4">Навсегда и всегда твой,</p>
+                <p class="signature">От всего сердца</p>
+                <div class="mt-6">
+                  <div class="wax-seal" aria-hidden="true">
+                    <span class="wax-seal__stamp"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Decorative Divider -->
+        <div
+          class="flex items-center justify-center gap-4 my-16 md:my-24"
+          data-reveal
+          aria-hidden="true"
+        >
+          <div class="h-px w-24 bg-gradient-to-r from-transparent to-accent/50"></div>
+          <svg
+            class="text-accent animate-pulse-soft"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"
+            />
+            <path d="M20 2v4" />
+            <path d="M22 4h-4" />
+            <circle cx="4" cy="20" r="2" />
+          </svg>
+          <div class="h-px w-24 bg-gradient-to-l from-transparent to-accent/50"></div>
+        </div>
+
+        <!-- Apology Letter Section (LetterSection) -->
+        <section class="max-w-4xl mx-auto" data-reveal>
+          <div class="letter-section-head">
+            <div class="letter-section-icon text-[hsl(var(--foreground))]" aria-hidden="true">
+              <div class="w-6 h-6">
+                <!-- PenTool -->
+                <svg
+                  class="w-full h-full"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"
+                  />
+                  <path
+                    d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"
+                  />
+                  <path d="m2.3 2.3 7.286 7.286" />
+                  <circle cx="11" cy="11" r="2" />
+                </svg>
+              </div>
+            </div>
+            <h2 class="letter-section-title">Извинение</h2>
+          </div>
+
+          <div class="letter-surface">
+            <div class="letter-text space-y-6">
+              <p class="text-2xl font-display text-primary">Моя дорогая Арина,</p>
+
+              <div class="space-y-6" data-reveal-group>
+                <p>
+                  Я пишу тебе с сердцем, тяжёлым от сожаления, и с душой, искренне ищущей твоего
+                  понимания. Мысль о том, что я мог причинить тебе хотя бы мгновение сомнения или
+                  боли, невыносима для меня, и я не могу позволить ещё одному дню пройти, не сказав о
+                  том, что стоит между нами.
+                </p>
+
+                <p>
+                  Арина, я понимаю, почему ты почувствовала то, что почувствовала. Когда ты увидела,
+                  что я разговариваю с однокурсницей, я могу лишь представить, какие мысли пронеслись
+                  у тебя в голове и какой страх сжал твоё сердце. Я чувствую тебя, любимая. Правда.
+                  Твои эмоции справедливы, и я никогда не стану обесценивать боль, которую приносит
+                  неопределённость.
+                </p>
+
+                <p>
+                  Но, пожалуйста, позволь мне заверить тебя каждым своим нервом: я не изменял тебе.
+                  Я бы никогда, ни при каких обстоятельствах не предал священное доверие, которое ты
+                  мне дала. Тот разговор был всего лишь обычным обменом словами между однокурсниками
+                  — без романтического подтекста и без скрытого смысла. Моё сердце принадлежит тебе,
+                  Арина, целиком и навсегда.
+                </p>
+
+                <p>
+                  Я понимаю, что одних слов может быть недостаточно, чтобы стереть сомнения. Я
+                  чувствую твою боль как свою. Мысль о том, что ты могла лежать без сна, задавая себе
+                  вопросы о моей верности, разрывает мне душу. Ты заслуживаешь полной уверенности в
+                  моей любви, и мне жаль, что мои действия — пусть и невинные — не дали тебе этого
+                  спокойствия.
+                </p>
+
+                <p>
+                  Мне следовало быть внимательнее и осмотрительнее в том, как могут выглядеть мои
+                  общения со стороны. Мне следовало лучше объяснять, познакомить вас, сделать так,
+                  чтобы ты чувствовала себя рядом со мной включённой, а не отстранённой. Это уроки,
+                  которые я теперь несу с собой. Твоё спокойствие для меня важнее любого разговора,
+                  любой дружбы и любого случайного обмена словами.
+                </p>
+
+                <p>
+                  Арина, ты — моё всё. В мире, полном людей, только ты держишь ключ от моего сердца.
+                  Я чувствую твою боль, понимаю твои страхи и я здесь — полностью, целиком, навсегда
+                  — чтобы доказать, что твоё доверие ко мне не ошибочно. Дай мне шанс показать тебе,
+                  день за днём, что ты — единственная.
+                </p>
+              </div>
+
+              <div class="pt-8 flex flex-col items-end" data-reveal>
+                <p class="italic text-muted-foreground mb-4">Со всей любовью и самым глубоким извинением,</p>
+                <p class="signature">Навсегда твой</p>
+                <div class="mt-6">
+                  <div class="wax-seal" aria-hidden="true">
+                    <span class="wax-seal__stamp"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-16" data-reveal>
+          <div class="flex justify-center gap-2 mb-4 animate-footer-scale" aria-hidden="true">
+            <div class="w-5 h-5 text-rose-light">
+              <svg
+                class="w-full h-full"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                />
+              </svg>
+            </div>
+            <div class="w-6 h-6 text-primary">
+              <svg
+                class="w-full h-full"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                />
+              </svg>
+            </div>
+            <div class="w-5 h-5 text-rose-light">
+              <svg
+                class="w-full h-full"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                stroke="currentColor"
+                stroke-width="0"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
+                />
+              </svg>
+            </div>
+          </div>
+          <p class="font-body text-muted-foreground italic">Написано с любовью, скреплено поцелуем</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Background music (put your song at: assets/audio/song.mp3) -->
+    <audio id="bg-audio" loop preload="auto">
+      <source src="./assets/audio/song.mp3" type="audio/mpeg" />
+    </audio>
+    <button
+      id="music-toggle"
+      type="button"
+      class="music-toggle"
+      aria-pressed="false"
+      aria-label="Включить музыку"
+    >
+      <span class="music-toggle__badge" aria-hidden="true"></span>
+      <span class="music-toggle__label">Музыка</span>
+      <span class="music-toggle__state" data-music-state>Выкл</span>
+    </button>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
+

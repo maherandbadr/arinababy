@@ -1,0 +1,9 @@
+Put your song file here and name it:
+
+  song.mp3
+
+So the page can load it from:
+
+  assets/audio/song.mp3
+
+

@@ -1,0 +1,368 @@
+:root {
+  /* Theme tokens (map to your TSX classnames via Tailwind config in index.html) */
+  --background: 330 100% 98%;
+  --foreground: 332 28% 14%;
+  --muted-foreground: 332 12% 42%;
+  --primary: 347 77% 52%;
+  --accent: 334 86% 88%;
+  --rose-light: 345 92% 74%;
+
+  /* Fonts */
+  --font-display: "Playfair Display";
+  --font-body: "Inter";
+}
+
+/* Custom bits that existed in your TSX but aren't Tailwind built-ins */
+.romantic-gradient-text {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 10px 22px hsl(var(--primary) / 0.25));
+  }
+  50% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 16px 30px hsl(var(--primary) / 0.30));
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.animate-scroll-dot {
+  animation: scrollDot 1.5s ease-in-out infinite;
+}
+
+@keyframes footerScale {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-footer-scale {
+  animation: footerScale 2s ease-in-out infinite;
+}
+
+/* LetterSection look (component styling) */
+.letter-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.letter-section-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: hsl(var(--accent) / 0.28);
+  border: 1px solid hsl(var(--primary) / 0.12);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 28px hsl(var(--primary) / 0.08);
+}
+
+.letter-section-title {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(22px, 2.8vw, 30px);
+  color: hsl(var(--primary));
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.letter-surface {
+  border-radius: 24px;
+  background: hsl(0 0% 100% / 0.70);
+  border: 1px solid hsl(var(--primary) / 0.10);
+  box-shadow: 0 22px 60px hsl(0 0% 0% / 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 26px 18px;
+}
+
+@media (min-width: 768px) {
+  .letter-surface {
+    padding: 34px 34px;
+  }
+}
+
+.letter-text {
+  color: hsl(var(--foreground) / 0.92);
+  line-height: 1.9;
+}
+
+.signature {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: hsl(var(--foreground));
+}
+
+/* WaxSeal (component styling) */
+.wax-seal {
+  width: 92px;
+  height: 92px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, hsl(0 0% 100% / 0.18), transparent 45%),
+    radial-gradient(circle at 70% 70%, hsl(0 0% 0% / 0.16), transparent 52%),
+    linear-gradient(180deg, hsl(var(--primary) / 0.98), hsl(347 75% 40% / 0.98));
+  box-shadow: 0 18px 36px hsl(0 0% 0% / 0.18), inset 0 0 0 1px hsl(0 0% 100% / 0.14);
+  display: grid;
+  place-items: center;
+}
+
+.wax-seal__stamp {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, hsl(0 0% 100% / 0.20), transparent 45%),
+    hsl(0 0% 0% / 0.18);
+  box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.12);
+  position: relative;
+}
+
+.wax-seal__stamp::after {
+  content: "❤";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1;
+  color: hsl(var(--accent) / 0.95);
+  text-shadow: 0 10px 18px hsl(0 0% 0% / 0.22);
+}
+
+/* FloatingHearts (component styling) */
+.floating-heart {
+  position: absolute;
+  left: var(--left, 50%);
+  bottom: -40px;
+  width: var(--size, 18px);
+  height: var(--size, 18px);
+  opacity: 0;
+  color: hsl(var(--primary) / var(--alpha, 0.18));
+  filter: drop-shadow(0 12px 22px hsl(var(--primary) / 0.16));
+  animation: floatHeart var(--dur, 8s) ease-in infinite;
+  transform-origin: center;
+}
+
+.floating-heart svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), calc(-100vh - 120px), 0) rotate(var(--rot, 16deg));
+    opacity: 0;
+  }
+}
+
+/* Typewriter (component styling) */
+.typewriter {
+  display: inline-block;
+  min-height: 1.2em;
+  border-right: 2px solid hsl(var(--primary) / 0.55);
+  padding-right: 4px;
+  white-space: pre-wrap;
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  0%,
+  49% {
+    border-right-color: hsl(var(--primary) / 0.55);
+  }
+  50%,
+  100% {
+    border-right-color: transparent;
+  }
+}
+
+/* Framer-like enter animations */
+[data-enter="fade"] {
+  opacity: 0;
+  animation: enterFade 1s ease forwards;
+}
+
+[data-enter="drop"] {
+  opacity: 0;
+  transform: translateY(-50px);
+  animation: enterDrop 0.8s ease forwards;
+  animation-delay: 0.2s;
+}
+
+[data-enter="fade-delayed"] {
+  opacity: 0;
+  animation: enterFade 0.8s ease forwards;
+  animation-delay: 0.8s;
+}
+
+[data-enter="fade-late"] {
+  opacity: 0;
+  animation: enterFade 0.8s ease forwards;
+  animation-delay: 1.2s;
+}
+
+[data-sway] {
+  animation: sway 4s ease-in-out infinite;
+}
+
+@keyframes enterFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes enterDrop {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sway {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* whileInView-like reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms ease, transform 700ms ease;
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal-group] > p {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 800ms ease, transform 800ms ease;
+}
+
+[data-reveal-group].is-visible > p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal-group].is-visible > p:nth-child(1) {
+  transition-delay: 80ms;
+}
+[data-reveal-group].is-visible > p:nth-child(2) {
+  transition-delay: 160ms;
+}
+[data-reveal-group].is-visible > p:nth-child(3) {
+  transition-delay: 240ms;
+}
+[data-reveal-group].is-visible > p:nth-child(4) {
+  transition-delay: 320ms;
+}
+[data-reveal-group].is-visible > p:nth-child(5) {
+  transition-delay: 400ms;
+}
+[data-reveal-group].is-visible > p:nth-child(6) {
+  transition-delay: 480ms;
+}
+
+/* Background music toggle */
+.music-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--primary) / 0.14);
+  background: hsl(0 0% 100% / 0.70);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px hsl(0 0% 0% / 0.12);
+  color: hsl(var(--foreground) / 0.92);
+  cursor: pointer;
+  user-select: none;
+}
+
+.music-toggle:focus-visible {
+  outline: none;
+  box-shadow:
+    0 18px 50px hsl(0 0% 0% / 0.12),
+    0 0 0 4px hsl(var(--accent) / 0.6);
+}
+
+.music-toggle__badge {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: hsl(var(--muted-foreground) / 0.45);
+  box-shadow: 0 0 0 3px hsl(var(--muted-foreground) / 0.12);
+}
+
+.music-toggle.is-on .music-toggle__badge {
+  background: hsl(var(--primary) / 0.9);
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.18), 0 0 18px hsl(var(--primary) / 0.24);
+  animation: pulseSoft 1.8s ease-in-out infinite;
+}
+
+.music-toggle__label {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.music-toggle__state {
+  font-size: 13px;
+  color: hsl(var(--muted-foreground));
+}
+
+
